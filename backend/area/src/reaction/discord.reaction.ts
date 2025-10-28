@@ -4,7 +4,7 @@ import axios from 'axios';
 @Injectable()
 export class DiscordReactionService {
   private readonly logger = new Logger(DiscordReactionService.name);
-  private readonly botToken = "MTQyMDI3NjE2NjMzMzMwNDg0Mw.GuCzi3.nI_lDo7R3aD2VJbTikEUYozXthdDC3h2BF6djI";
+  private readonly botToken = process.env.DISCORD_TOKEN;
 
   async sendMessage(channelId: string, content: string) {
     if (!this.botToken) {

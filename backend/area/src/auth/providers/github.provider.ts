@@ -6,8 +6,8 @@ export class GitHubProvider implements OAuthProvider {
     private config = {
         authorizeUrl: 'https://github.com/login/oauth/authorize',
         tokenUrl: 'https://github.com/login/oauth/access_token',
-        clientId: 'Ov23li806iKoRr2od46S',
-        clientSecret: 'a4c453e0a661239e7b1740e9b128a996d1a7f529',
+        clientId: process.env.GITHUBCLIENTID,
+        clientSecret: process.env.GITHUBCLIENTSECRET,
         redirectUri: 'http://localhost:8080/auth/github/redirect',
         scope: 'read:user user:email repo',
         userInfoUrl: 'https://api.github.com/user',

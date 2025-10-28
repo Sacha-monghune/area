@@ -6,8 +6,8 @@ export class NotionProvider implements OAuthProvider {
     private config = {
         authorizeUrl: 'https://api.notion.com/v1/oauth/authorize',
         tokenUrl: 'https://api.notion.com/v1/oauth/token',
-        clientId: '278d872b-594c-8014-8f3d-0037d5888c8a',
-        clientSecret: 'secret_fcWqS6tiN09lZG1XOGwY5X8rm3hrFHJG6mj4k7j85jW',
+        clientId: process.env.NOTIONCLIENTID,
+        clientSecret: process.env.NOTIONCLIENTSECRET,
         redirectUri: 'http://localhost:8080/auth/notion/redirect',
         scope: 'databases.read databases.write pages.write',
         userInfoUrl: 'https://api.notion.com/v1/users/me',

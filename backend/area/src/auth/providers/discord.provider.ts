@@ -7,8 +7,8 @@ export class DiscordProvider implements OAuthProvider {
     private config = {
         authorizeUrl: 'https://discord.com/oauth2/authorize',
         tokenUrl: 'https://discord.com/api/oauth2/token',
-        clientId: '1420276166333304843',
-        clientSecret: 'X6OWfNJK0Bphg9O4O4B_R1IyKAuJXy_k',
+        clientId: process.env.DISCORDCLIENTID,
+        clientSecret: process.env.DISCORDCLIENTSECRET,
         redirectUri: 'http://localhost:8080/auth/discord/redirect',
         scope: 'identify email bot',
         userInfoUrl: 'https://discord.com/api/users/@me'

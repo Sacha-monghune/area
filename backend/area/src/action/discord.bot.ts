@@ -9,7 +9,7 @@ const client = new Client({
   ],
 });
 
-const DISCORD_TOKEN = "MTQyMDI3NjE2NjMzMzMwNDg0Mw.GuCzi3.nI_lDo7R3aD2VJbTikEUYozXthdDC3h2BF6djI";
+const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 const WEBHOOK_URL = "http://localhost:8080/webhook/discord";
 
 client.on("ready", () => {

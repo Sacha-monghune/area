@@ -6,8 +6,8 @@ export class GoogleProvider implements OAuthProvider {
     private config = {
         authorizeUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
         tokenUrl: 'https://oauth2.googleapis.com/token',
-        clientId : '169593438656-8bjojgujti4r600vutebgo54jm1ln0u7.apps.googleusercontent.com',
-        clientSecret : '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',
+        clientId : process.env.GOOGLECLIENTID,
+        clientSecret : process.env.GOOGLECLIENTSECRET,
         redirectUri : 'http://localhost:8080/auth/google/redirect',
         scope: 'https://www.googleapis.com/auth/spreadsheets profile email https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile',
         userInfoUrl: 'https://www.googleapis.com/oauth2/v3/userinfo',
