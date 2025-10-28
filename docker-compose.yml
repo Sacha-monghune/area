@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: sacha
+      POSTGRES_PASSWORD: JypsiE974
+      POSTGRES_DB: areadb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend/area
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_USER: sacha
+      DB_PASSWORD: JypsiE974
+      DB: areadb
+      JWT_SECRET: 0rw9tju4r98gfin9f4uy9g48ihnrui48ufo93uieptjg
+      GOOGLECLIENTID: 169593438656-8bjojgujti4r600vutebgo54jm1ln0u7.apps.googleusercontent.com
+      GOOGLECLIENTSECRET: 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
+      SPOTIFYCLIENTID: a3f5b4752e7944ae9e134d6184a5a60e
+      SPOTIFYCLIENTSECRET: 940619f5efa3443eadeb2b685379e233
+      DISCORDCLIENTID: 1420276166333304843
+      DISCORDCLIENTSECRET: X6OWfNJK0Bphg9O4O4B_R1IyKAuJXy_k
+      NOTIONCLIENTID: 278d872b-594c-8014-8f3d-0037d5888c8a
+      NOTIONCLIENTSECRET: secret_fcWqS6tiN09lZG1XOGwY5X8rm3hrFHJG6mj4k7j85jW
+      GITHUBCLIENTID: Ov23li806iKoRr2od46S
+      GITHUBCLIENTSECRET: a4c453e0a661239e7b1740e9b128a996d1a7f529
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend/area:/usr/src/app
+    command: npm run dev
+
+  frontend:
+    build: ./frontend/area
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WDS_SOCKET_PORT=8081
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./frontend/area:/app
+      - /app/node_modules
+    command: npm run web
+
+volumes:
+  db_data:

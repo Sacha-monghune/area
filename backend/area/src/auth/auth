@@ -1,0 +1,46 @@
+this.providers = {
+            google: {
+                authorizeUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
+                tokenUrl: 'https://oauth2.googleapis.com/token',
+                clientId : '169593438656-8bjojgujti4r600vutebgo54jm1ln0u7.apps.googleusercontent.com',
+                clientSecret : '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',
+                redirectUri : 'http://localhost:8080/auth/google/redirect',
+                scope: 'profile email',
+                userInfoUrl: 'https://www.googleapis.com/oauth2/v3/userinfo',
+            },
+            spotify: {
+                authorizeUrl: 'https://accounts.spotify.com/authorize',
+                tokenUrl: 'https://accounts.spotify.com/api/token',
+                clientId: 'a3f5b4752e7944ae9e134d6184a5a60e',
+                clientSecret: '940619f5efa3443eadeb2b685379e233',
+                redirectUri: 'http://127.0.0.1:8080/auth/spotify/redirect',
+                scope: 'user-read-email user-library-read',
+                userInfoUrl: 'https://api.spotify.com/v1/me'
+            },
+            discord: {
+                authorizeUrl: 'https://discord.com/oauth2/authorize',
+                tokenUrl: 'https://discord.com/api/oauth2/token',
+                clientId: '1420276166333304843',
+                clientSecret: 'X6OWfNJK0Bphg9O4O4B_R1IyKAuJXy_k',
+                redirectUri: 'http://localhost:8080/auth/discord/redirect',
+                scope: 'identify email',
+                userInfoUrl: 'https://discord.com/api/users/@me'
+            },
+            notion: {
+                authorizeUrl: 'https://api.notion.com/v1/oauth/authorize',
+                tokenUrl: 'https://api.notion.com/v1/oauth/token',
+                clientId: '278d872b-594c-8014-8f3d-0037d5888c8a',
+                clientSecret: 'secret_fcWqS6tiN09lZG1XOGwY5X8rm3hrFHJG6mj4k7j85jW',
+                redirectUri: 'http://localhost:8080/auth/notion/redirect',
+                scope: '',
+                userInfoUrl: 'https://api.notion.com/v1/users/me',
+            },
+            github: {
+                authorizeUrl: 'https://github.com/login/oauth/authorize',
+                tokenUrl: 'https://github.com/login/oauth/access_token',
+                clientId: 'Ov23li806iKoRr2od46S',
+                clientSecret: 'a4c453e0a661239e7b1740e9b128a996d1a7f529',
+                redirectUri: 'http://localhost:8080/auth/github/redirect',
+                scope: 'read:user user:email',
+                userInfoUrl: 'https://api.github.com/user'
+            },
